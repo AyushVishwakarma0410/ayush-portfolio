@@ -1,5 +1,5 @@
-
 import { motion } from 'framer-motion'
+import Hero3D from '../components/Hero3D'
 
 const containerVariants = {
   hidden: {},
@@ -30,10 +30,11 @@ function Hero() {
   return (
     <section
       id="home"
-      className="mx-auto flex min-h-[calc(100vh-81px)] max-w-6xl items-center px-6 py-24 lg:px-8"
+      className="relative mx-auto grid min-h-[calc(100vh-81px)] max-w-7xl grid-cols-1 items-center gap-4 overflow-x-clip px-6 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-10 lg:py-10"
     >
+      {/* LEFT: Hero Content */}
       <motion.div
-        className="max-w-4xl"
+        className="relative z-10 max-w-2xl"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -47,7 +48,7 @@ function Hero() {
 
         <motion.h1
           variants={itemVariants}
-          className="text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl"
+          className="text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-6xl xl:text-7xl"
         >
           I build backend systems
           <span className="text-[var(--accent)]"> & </span>
@@ -56,7 +57,7 @@ function Hero() {
 
         <motion.p
           variants={itemVariants}
-          className="mt-8 max-w-2xl text-base leading-8 text-[var(--muted)] md:text-lg"
+          className="mt-8 max-w-xl text-base leading-8 text-[var(--muted)] md:text-lg"
         >
           I'm Ayush Vishwakarma, a software engineer focused on
           Java, Spring Boot, and backend development.
@@ -93,6 +94,11 @@ function Hero() {
           </a>
         </motion.div>
       </motion.div>
+
+      {/* RIGHT: 3D Model, drawn above the text without blocking clicks */}
+      <div className="pointer-events-none relative z-20 h-[340px] w-full sm:h-[420px] lg:h-[580px]">
+        <Hero3D />
+      </div>
     </section>
   )
 }
