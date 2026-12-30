@@ -28,8 +28,8 @@ function Reveal({
         y: 0,
       }}
       viewport={{
-        once: true,
-        amount: 0.2,
+      once: true,
+      amount: "some",
       }}
       transition={{
         duration: shouldReduceMotion ? 0 : 0.6,
